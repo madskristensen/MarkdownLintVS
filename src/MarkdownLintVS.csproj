@@ -80,7 +80,7 @@
       <IncludeAssets>compile;build;native;contentfiles;analyzers;buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="editorconfig" Version="0.18.0" />
-    <PackageReference Include="Markdig" Version="1.3.2" />
+    <PackageReference Include="Markdig.Signed" Version="1.3.2" />
     <PackageReference Include="Microsoft.Extensions.FileSystemGlobbing" Version="10.0.12" />
     <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="18.9.820">
       <PrivateAssets>all</PrivateAssets>
@@ -89,7 +89,7 @@
 
   <Target Name="IncludeMarkdigDependencies" AfterTargets="GetVsixSourceItems">
     <ItemGroup>
-      <VSIXSourceItem Include="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.NuGetPackageId)' == 'System.Memory'&#xD;&#xA;                              or '%(ReferenceCopyLocalPaths.NuGetPackageId)' == 'System.Buffers'&#xD;&#xA;                              or '%(ReferenceCopyLocalPaths.NuGetPackageId)' == 'System.Numerics.Vectors'&#xD;&#xA;                              or '%(ReferenceCopyLocalPaths.NuGetPackageId)' == 'System.Runtime.CompilerServices.Unsafe'" />
+      <VSIXSourceItem Include="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.NuGetPackageId)' == 'Markdig.Signed'&#xD;&#xA;                              or '%(ReferenceCopyLocalPaths.NuGetPackageId)' == 'System.Memory'&#xD;&#xA;                              or '%(ReferenceCopyLocalPaths.NuGetPackageId)' == 'System.Buffers'&#xD;&#xA;                              or '%(ReferenceCopyLocalPaths.NuGetPackageId)' == 'System.Numerics.Vectors'&#xD;&#xA;                              or '%(ReferenceCopyLocalPaths.NuGetPackageId)' == 'System.Runtime.CompilerServices.Unsafe'" />
     </ItemGroup>
   </Target>
 

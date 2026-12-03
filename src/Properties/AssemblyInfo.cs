@@ -3,9 +3,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using MarkdownLintVS;
 
-// Binding redirect for Markdig
-[assembly: ProvideBindingRedirection(AssemblyName = "Markdig", OldVersionLowerBound = "0.0.0.0", OldVersionUpperBound = "1.3.0.0", NewVersion = "1.3.0.0")]
-
 // Binding redirects for Markdig transitive dependencies (System.Memory and friends)
 [assembly: ProvideBindingRedirection(AssemblyName = "System.Memory", OldVersionLowerBound = "0.0.0.0", OldVersionUpperBound = "4.0.5.0", NewVersion = "4.0.5.0")]
 [assembly: ProvideBindingRedirection(AssemblyName = "System.Buffers", OldVersionLowerBound = "0.0.0.0", OldVersionUpperBound = "4.0.5.0", NewVersion = "4.0.5.0")]
@@ -31,4 +28,7 @@ using MarkdownLintVS;
 namespace System.Runtime.CompilerServices
 {
     public class IsExternalInit { }
+
+    [AttributeUsage(AttributeTargets.Method, Inherited = false)]
+    internal sealed class ModuleInitializerAttribute : Attribute { }
 }
